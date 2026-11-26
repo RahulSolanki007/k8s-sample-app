@@ -1,4 +1,4 @@
-name: CI/CD
+name: Continuous Integration and Pushes image to ECR
 
 on:
   push:
@@ -10,7 +10,7 @@ on:
 
 jobs:
   validate:
-    name: Validate app
+    name: Build and Test docker image
     runs-on: ubuntu-latest
 
     steps:
@@ -32,7 +32,7 @@ jobs:
           node --check app/server.js
 
       - name: Build Docker image
-        run: docker build -f app/Dockerfile -t k8s-sample-app:test .
+        run: docker build -t node-app:v1 .
 
   docker:
     name: Publish Docker image to ECR
